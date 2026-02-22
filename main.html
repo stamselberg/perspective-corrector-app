@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paint.NET Perspective Corrector</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <h1>Paint.NET Perspective Corrector</h1>
+    <p class="subtitle">
+      Compute Rotate/Zoom slider values from four corner points of a painting.
+    </p>
+
+    <div class="panel">
+      <h2>Image Dimensions</h2>
+      <div class="field-row img-dims">
+        <div>
+          <label>Width (px)</label>
+          <input type="number" id="imgW" value="4000" min="1" />
+        </div>
+        <div>
+          <label>Height (px)</label>
+          <input type="number" id="imgH" value="3000" min="1" />
+        </div>
+      </div>
+
+      <h2>Painting Corners (pixels)</h2>
+      <p
+        style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1rem"
+      >
+        Enter the four corners of the rectangular painting as they appear in the
+        photo, going clockwise from top-left.
+      </p>
+
+      <div class="field-group">
+        <div class="corner-label">① Top-Left</div>
+        <div class="field-row">
+          <div><label>X</label><input type="number" id="tlx" step="0.5" /></div>
+          <div><label>Y</label><input type="number" id="tly" step="0.5" /></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="corner-label">② Top-Right</div>
+        <div class="field-row">
+          <div><label>X</label><input type="number" id="trx" step="0.5" /></div>
+          <div>
+            <label>Y</label><input type="number" id="try2" step="0.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="corner-label">③ Bottom-Right</div>
+        <div class="field-row">
+          <div><label>X</label><input type="number" id="brx" step="0.5" /></div>
+          <div><label>Y</label><input type="number" id="bry" step="0.5" /></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="corner-label">④ Bottom-Left</div>
+        <div class="field-row">
+          <div><label>X</label><input type="number" id="blx" step="0.5" /></div>
+          <div><label>Y</label><input type="number" id="bly" step="0.5" /></div>
+        </div>
+      </div>
+
+      <button id="computeBtn">Calculate Parameters</button>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="results" id="results">
+        <div class="result-row">
+          <span class="result-label">Slider 1 — Roll / Z-Rotate</span>
+          <span class="result-value" id="resRoll">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Slider 2 — Tilt Direction</span>
+          <span class="result-value" id="resDir">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Slider 3 — Tilt Angle</span>
+          <span class="result-value" id="resTilt">—</span>
+        </div>
+        <h2 style="margin-top: 1.2rem">Corrected Corners</h2>
+        <div class="result-row">
+          <span class="result-label">① Top-Left</span>
+          <span class="result-value" id="resTL">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">② Top-Right</span>
+          <span class="result-value" id="resTR">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">③ Bottom-Right</span>
+          <span class="result-value" id="resBR">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">④ Bottom-Left</span>
+          <span class="result-value" id="resBL">—</span>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Workflow:</strong> These are the <em>inverse</em> correction
+        values. Enter them into Paint.NET's Rotate/Zoom to un-distort the
+        perspective. You may need to fine-tune by ±0.1° if the focal length
+        assumption is slightly off.
+      </div>
+    </div>
+
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>
