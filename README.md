@@ -2,7 +2,7 @@
 
 Compute Paint.NET Rotate/Zoom slider values from four corner points of a distorted rectangle.
 
-**Live app:** https://stamselberg.github.io/perspective-corrector-app/main.html
+**Live app:** https://stamselberg.github.io/perspective-corrector-app/
 
 ## Usage
 
